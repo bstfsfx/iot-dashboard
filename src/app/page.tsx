@@ -7,15 +7,8 @@
     const [config, setConfig] = useState({ tempUpper: 40, tempLower: 10, buzzer: true });
 
     useEffect(() => {
-      const client = mqtt.connect(process.env.NEXT_PUBLIC_MQTT_WS_URL!, {
-        username: process.env.NEXT_PUBLIC_MQTT_USER,
-        password: process.env.NEXT_PUBLIC_MQTT_PSW,
-      });
-
-      client.on('connect', () => client.subscribe('getdata'));
-      client.on('message', (topic, message) => {
-        if (topic === 'getdata') {
-          const payload = JSON.parse(message.toString());
+    // MQTT broker URL is public, but credentials come from server-side env
+    // For production, consider using a backend-for-frontend pattern
           const newPoint = {
             t: payload.temperature,
             h: payload.humidity,
